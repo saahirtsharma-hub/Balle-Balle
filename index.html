@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dancing Stick Person</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .stage {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        svg {
+            width: 200px;
+            height: 300px;
+            display: block;
+            margin: 0 auto 30px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Head animation */
+        .head {
+            animation: headBob 0.6s ease-in-out infinite;
+            transform-origin: 100px 50px;
+        }
+
+        @keyframes headBob {
+            0%, 100% { transform: translateY(0) rotateZ(0deg); }
+            50% { transform: translateY(-15px) rotateZ(5deg); }
+        }
+
+        /* Body animation */
+        .body {
+            animation: bodyWiggle 0.6s ease-in-out infinite;
+            transform-origin: 100px 80px;
+        }
+
+        @keyframes bodyWiggle {
+            0%, 100% { transform: scaleY(1) rotateZ(0deg); }
+            25% { transform: scaleY(0.95) rotateZ(-3deg); }
+            75% { transform: scaleY(0.95) rotateZ(3deg); }
+        }
+
+        /* Left arm animation */
+        .leftArm {
+            animation: leftArmSwing 0.6s ease-in-out infinite;
+            transform-origin: 90px 70px;
+        }
+
+        @keyframes leftArmSwing {
+            0% { transform: rotateZ(0deg); }
+            25% { transform: rotateZ(-80deg); }
+            50% { transform: rotateZ(0deg); }
+            75% { transform: rotateZ(30deg); }
+            100% { transform: rotateZ(0deg); }
+        }
+
+        /* Right arm animation */
+        .rightArm {
+            animation: rightArmSwing 0.6s ease-in-out infinite;
+            transform-origin: 110px 70px;
+        }
+
+        @keyframes rightArmSwing {
+            0% { transform: rotateZ(0deg); }
+            25% { transform: rotateZ(30deg); }
+            50% { transform: rotateZ(0deg); }
+            75% { transform: rotateZ(-80deg); }
+            100% { transform: rotateZ(0deg); }
+        }
+
+        /* Left leg animation */
+        .leftLeg {
+            animation: leftLegKick 0.6s ease-in-out infinite;
+            transform-origin: 90px 130px;
+        }
+
+        @keyframes leftLegKick {
+            0%, 100% { transform: rotateZ(0deg); }
+            25% { transform: rotateZ(25deg); }
+            75% { transform: rotateZ(-30deg); }
+        }
+
+        /* Right leg animation */
+        .rightLeg {
+            animation: rightLegKick 0.6s ease-in-out infinite;
+            transform-origin: 110px 130px;
+        }
+
+        @keyframes rightLegKick {
+            0%, 100% { transform: rotateZ(0deg); }
+            25% { transform: rotateZ(-30deg); }
+            75% { transform: rotateZ(25deg); }
+        }
+
+        .controls {
+            margin-top: 30px;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #667eea;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: white;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .music-info {
+            color: white;
+            margin-top: 20px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .beat-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            margin-left: 10px;
+            animation: beatPulse 0.6s ease-in-out infinite;
+        }
+
+        @keyframes beatPulse {
+            0%, 100% {
+                background: rgba(255, 255, 255, 0.5);
+                transform: scale(1);
+            }
+            50% {
+                background: rgba(255, 255, 255, 1);
+                transform: scale(1.3);
+            }
+        }
+
+        .emoji-dance {
+            font-size: 30px;
+            animation: emojiFloat 0.8s ease-in-out infinite;
+            display: inline-block;
+            margin: 0 5px;
+        }
+
+        @keyframes emojiFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 Dancing Stick Person 🎵</h1>
+        
+        <div class="stage">
+            <div class="emoji-dance">🎶</div>
+            <div class="emoji-dance">💃</div>
+            <div class="emoji-dance">🎶</div>
+
+            <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <!-- Head -->
+                <circle class="head" cx="100" cy="50" r="20" fill="white" stroke="#333" stroke-width="2"/>
+                
+                <!-- Body -->
+                <line class="body" x1="100" y1="70" x2="100" y2="130" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                
+                <!-- Left Arm -->
+                <line class="leftArm" x1="90" y1="70" x2="50" y2="90" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                
+                <!-- Right Arm -->
+                <line class="rightArm" x1="110" y1="70" x2="150" y2="90" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                
+                <!-- Left Leg -->
+                <line class="leftLeg" x1="90" y1="130" x2="70" y2="180" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                
+                <!-- Right Leg -->
+                <line class="rightLeg" x1="110" y1="130" x2="130" y2="180" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                
+                <!-- Left Foot -->
+                <line class="leftLeg" x1="70" y1="180" x2="50" y2="185" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                
+                <!-- Right Foot -->
+                <line class="rightLeg" x1="130" y1="180" x2="150" y2="185" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
+            <div class="music-info">
+                🎧 Pop Music Mode Active
+                <span class="beat-indicator"></span>
+            </div>
+
+            <div class="controls">
+                <button onclick="toggleSpeed('slow')">Slow Jam</button>
+                <button onclick="toggleSpeed('normal')">Normal Groove</button>
+                <button onclick="toggleSpeed('fast')">Fast Moves</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const svg = document.querySelector('svg');
+        let currentSpeed = 'normal';
+
+        function toggleSpeed(speed) {
+            currentSpeed = speed;
+            let animationSpeed;
+
+            switch(speed) {
+                case 'slow':
+                    animationSpeed = '1.2s';
+                    break;
+                case 'normal':
+                    animationSpeed = '0.6s';
+                    break;
+                case 'fast':
+                    animationSpeed = '0.3s';
+                    break;
+            }
+
+            // Update all animation durations
+            const style = document.createElement('style');
+            style.textContent = `
+                .head {
+                    animation: headBob ${animationSpeed} ease-in-out infinite !important;
+                }
+                .body {
+                    animation: bodyWiggle ${animationSpeed} ease-in-out infinite !important;
+                }
+                .leftArm {
+                    animation: leftArmSwing ${animationSpeed} ease-in-out infinite !important;
+                }
+                .rightArm {
+                    animation: rightArmSwing ${animationSpeed} ease-in-out infinite !important;
+                }
+                .leftLeg {
+                    animation: leftLegKick ${animationSpeed} ease-in-out infinite !important;
+                }
+                .rightLeg {
+                    animation: rightLegKick ${animationSpeed} ease-in-out infinite !important;
+                }
+                .beat-indicator {
+                    animation: beatPulse ${animationSpeed} ease-in-out infinite !important;
+                }
+                .emoji-dance {
+                    animation: emojiFloat ${(parseFloat(animationSpeed) * 1.33).toFixed(2)}s ease-in-out infinite !important;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Add some interactivity with keyboard
+        document.addEventListener('keydown', function(event) {
+            if (event.key === '1') toggleSpeed('slow');
+            if (event.key === '2') toggleSpeed('normal');
+            if (event.key === '3') toggleSpeed('fast');
+        });
+
+        // Play a fun sound effect when speed changes (using Web Audio API)
+        function playSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 400;
+            oscillator.type = 'sine';
+            
+            gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+
+        // Add click event to buttons to play sound
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', playSound);
+        });
+    </script>
+</body>
+</html>
